@@ -23,3 +23,4 @@
 2025-08-27T09:52:47+05:30 | styled form error states
 2025-08-28T15:57:36+05:30 | implemented smooth scroll navigation
 2025-08-28T10:50:05+05:30 | added page transition animations
+2025-08-29T11:44:09+05:30 | fixed header z-index issue on scroll
