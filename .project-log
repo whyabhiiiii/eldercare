@@ -28,3 +28,4 @@
 2025-08-29T20:40:31+05:30 | added alt text to all images
 2025-08-31T14:12:27+05:30 | created FAQ accordion component
 2025-08-31T15:47:18+05:30 | added breadcrumb navigation
+2025-09-02T13:22:29+05:30 | fixed cross-browser flex issues
