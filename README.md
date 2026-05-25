@@ -2,6 +2,14 @@
 
 > An accessible, voice-first healthcare companion app for elderly users — built with React Native & Expo.
 
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://dist-five-smoky-31.vercel.app)
+
+---
+
+## 🌍 Live Demo
+
+**[👉 https://dist-five-smoky-31.vercel.app](https://dist-five-smoky-31.vercel.app)**
+
 ---
 
 ## 📱 Overview
