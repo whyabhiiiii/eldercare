@@ -1,8 +1,10 @@
 # 🩺 ElderCare
 
-> An accessible, voice-first healthcare companion app for elderly users — built with React Native & Expo.
+> An accessible, mobile-first web application for elderly healthcare management — built with React Native Web & Expo.
 
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://dist-five-smoky-31.vercel.app)
+![Platform](https://img.shields.io/badge/Platform-Mobile%20Web-blue?style=for-the-badge&logo=googlechrome)
+![Optimized For](https://img.shields.io/badge/Optimized%20For-Mobile%20Browsers-green?style=for-the-badge&logo=android)
 
 ---
 
@@ -14,7 +16,9 @@
 
 ## 📱 Overview
 
-**ElderCare** is a mobile application designed to simplify healthcare management for elderly individuals. It features a clean, large-touch UI, bilingual support (English & Hindi), voice navigation, and haptic feedback — making it usable for seniors regardless of technical experience.
+> **Platform Notice:** ElderCare is a **mobile web application**. It is designed and optimized exclusively for mobile browsers and is best experienced on a smartphone. It is not a native iOS or Android app — no app store installation is required. Simply open the link in your mobile browser to get started.
+
+**ElderCare** is a mobile-first web application that simplifies healthcare management for elderly individuals. Built using React Native Web and deployed via Vercel, it delivers a native app-like experience directly in the browser — with no installation required. It features a clean, large-touch UI, bilingual support (English & Hindi), voice navigation, and haptic feedback, making it accessible to seniors regardless of technical experience.
 
 ---
 
@@ -82,26 +86,38 @@ eldercare/
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [React Native](https://reactnative.dev/) + [Expo](https://expo.dev/) `~54`
-- **Navigation:** React Navigation v7 (Bottom Tabs + Native Stack)
-- **Fonts:** Outfit (Latin), Noto Sans Devanagari (Hindi) via `@expo-google-fonts`
-- **Animations:** React Native Reanimated v4
-- **Storage:** AsyncStorage (settings persistence)
-- **Localization:** i18n-js
-- **Speech:** expo-speech
-- **Haptics:** expo-haptics
+| Layer | Technology |
+|---|---|
+| **UI Framework** | React Native Web + Expo `~54` |
+| **Deployment** | Vercel (Web Build via `expo export --platform web`) |
+| **Navigation** | React Navigation v7 (Bottom Tabs + Native Stack) |
+| **Fonts** | Outfit (Latin), Noto Sans Devanagari (Hindi) — `@expo-google-fonts` |
+| **Animations** | React Native Reanimated v4 |
+| **Storage** | AsyncStorage (client-side persistence) |
+| **Localization** | i18n-js (EN / HI) |
+| **Speech** | expo-speech (Web Speech API) |
+| **Haptics** | expo-haptics (mobile browser vibration) |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### ⚡ Quickstart (No Setup Required)
+
+Since ElderCare is a **mobile web app**, the easiest way to use it is to simply open the live link on your smartphone:
+
+**[👉 https://dist-five-smoky-31.vercel.app](https://dist-five-smoky-31.vercel.app)**
+
+> Works best on Chrome / Safari on Android or iOS.
+
+### 🧑‍💻 Run Locally (For Development)
+
+#### Prerequisites
 
 - Node.js ≥ 18
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- iOS Simulator / Android Emulator **or** the [Expo Go](https://expo.dev/client) app on your phone
 
-### Installation
+#### Installation
 
 ```bash
 # Clone the repo
@@ -111,11 +127,19 @@ cd eldercare
 # Install dependencies
 npm install
 
-# Start the dev server
-npx expo start
+# Start the web dev server
+npx expo start --web
 ```
 
-Then scan the QR code in your terminal with the **Expo Go** app, or press `i` for iOS / `a` for Android simulator.
+This opens the app in your browser at `http://localhost:8081`. For the best experience, enable **mobile device emulation** in your browser's DevTools (`F12` → Toggle Device Toolbar).
+
+#### Build for Production
+
+```bash
+npx expo export --platform web
+```
+
+The output will be in the `dist/` folder, ready to deploy on any static hosting provider (Vercel, Netlify, etc.).
 
 ---
 
