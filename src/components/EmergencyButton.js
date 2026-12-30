@@ -37,7 +37,6 @@ export default function EmergencyButton({ title, subtitle, onPress, shouldAnimat
       onPress={() => { haptic('error'); onPress?.(); }}
       accessibilityLabel={`${title}. ${subtitle}`}
       accessibilityRole="button"
-      accessibilityHint="Calls emergency services"
     >
       <Animated.View style={[styles.iconCircle, iconAnim]}>
         <Text style={styles.icon}>🚑</Text>
