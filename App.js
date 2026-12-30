@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
+import { Platform, StatusBar, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outfit_700Bold, Outfit_800ExtraBold } from '@expo-google-fonts/outfit';
 import { NotoSansDevanagari_400Regular, NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari';
@@ -14,13 +14,13 @@ import { ToastProvider } from './src/components/ToastManager';
 import AppLoader from './src/components/AppLoader';
 import RootNavigator from './src/navigation/RootNavigator';
 
-SplashScreen.preventAutoHideAsync();
+// Web can paint immediately with fallback fonts. Only native builds need a splash.
+const nativeSplash = Platform.OS !== 'web';
+if (nativeSplash) SplashScreen.preventAutoHideAsync().catch(console.warn);
 
 export default function App() {
-  const [appReady, setAppReady] = useState(false);
-  const [showLoader, setShowLoader] = useState(true);
-
-  const [fontsLoaded] = useFonts({
+  const [timedOut, setTimedOut] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({
     Outfit_400Regular,
     Outfit_500Medium,
     Outfit_600SemiBold,
@@ -30,15 +30,17 @@ export default function App() {
     NotoSansDevanagari_700Bold,
   });
 
-  useEffect(() => {
-    if (fontsLoaded) {
-      SplashScreen.hideAsync();
-      setAppReady(true);
-      setTimeout(() => setShowLoader(false), 2000);
-    }
-  }, [fontsLoaded]);
+  const ready = !nativeSplash || fontsLoaded || Boolean(fontError) || timedOut;
 
-  if (!fontsLoaded) return null;
+  useEffect(() => {
+    if (!nativeSplash) return;
+    if (ready) {
+      SplashScreen.hideAsync().catch(console.warn);
+      return;
+    }
+    const timeout = setTimeout(() => setTimedOut(true), 3000);
+    return () => clearTimeout(timeout);
+  }, [ready]);
 
   return (
     <GestureHandlerRootView style={styles.root}>
@@ -48,8 +50,7 @@ export default function App() {
             <FontScaleProvider>
               <ToastProvider>
                 <StatusBar barStyle="light-content" backgroundColor="#F57C00" />
-                {showLoader && <AppLoader visible={showLoader} />}
-                {appReady && <RootNavigator />}
+                {ready ? <RootNavigator /> : <AppLoader />}
               </ToastProvider>
             </FontScaleProvider>
           </AccessibilityProvider>
