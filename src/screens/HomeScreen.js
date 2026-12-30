@@ -73,15 +73,6 @@ export default function HomeScreen({ navigation }) {
         case 'navigate_home':
           // Already on home
           break;
-        case 'emergency':
-          showToast(lang === 'hi' ? '🚑 एम्बुलेंस बुलाई जा रही है!' : '🚑 Calling ambulance!', '🚨');
-          break;
-        case 'helpline':
-          showToast(lang === 'hi' ? '📞 हेल्पलाइन: 1800-180-1234' : '📞 Calling Helpline: 1800-180-1234', '📞');
-          break;
-        case 'hospital':
-          showToast(lang === 'hi' ? '🏥 नजदीकी अस्पताल खोज रहे हैं' : '🏥 Finding nearby hospitals', '🏥');
-          break;
         case 'toggle_language':
           setLang(lang === 'en' ? 'hi' : 'en');
           break;
@@ -138,10 +129,10 @@ export default function HomeScreen({ navigation }) {
       case 'medicine': navigation.navigate('MedicineScreen'); break;
       case 'reports': navigation.navigate('ReportsScreen'); break;
       case 'helpline':
-        showToast(lang === 'hi' ? '📞 हेल्पलाइन: 1800-180-1234' : '📞 Calling Helpline: 1800-180-1234', '📞');
+        showToast(t('demo_call'), '📞');
         break;
       case 'hospital':
-        showToast(lang === 'hi' ? '🏥 नजदीकी अस्पताल खोज रहे हैं' : '🏥 Finding nearby hospitals', '🏥');
+        showToast(t('demo_hospital'), '🏥');
         break;
     }
   };
@@ -221,8 +212,8 @@ export default function HomeScreen({ navigation }) {
             title={t('emergency_title')}
             subtitle={t('emergency_subtitle')}
             onPress={() => {
-              showToast(lang === 'hi' ? '🚑 एम्बुलेंस बुलाई जा रही है!' : '🚑 Calling ambulance!', '🚨');
-              Speech.speak(lang === 'hi' ? 'एम्बुलेंस बुलाई जा रही है' : 'Calling ambulance now', { language: lang === 'hi' ? 'hi-IN' : 'en-IN' });
+              showToast(t('demo_call'), '🚨');
+              Speech.speak(t('demo_call'), { language: lang === 'hi' ? 'hi-IN' : 'en-IN' });
             }}
             shouldAnimate={accessibility.shouldAnimate}
           />
