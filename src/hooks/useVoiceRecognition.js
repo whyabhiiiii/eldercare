@@ -1,3 +1,5 @@
+import en from '../i18n/en';
+import hi from '../i18n/hi';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Platform } from 'react-native';
 
@@ -167,22 +169,22 @@ export function matchVoiceCommand(text, lang = 'en') {
       keywords: ['emergency', 'ambulance', 'help me', 'urgent',
                  'आपातकाल', 'एम्बुलेंस', 'बचाओ', 'मदद करो', 'जल्दी'],
       action: 'emergency',
-      responseEn: 'Calling emergency services now!',
-      responseHi: 'एम्बुलेंस बुलाई जा रही है!',
+      responseEn: en.demo_call,
+      responseHi: hi.demo_call,
     },
     {
       keywords: ['helpline', 'call', 'phone', 'talk',
                  'हेल्पलाइन', 'फोन', 'कॉल', 'बात करो', 'बात करनी है'],
       action: 'helpline',
-      responseEn: 'Calling health helpline.',
-      responseHi: 'स्वास्थ्य हेल्पलाइन पर कॉल कर रहे हैं।',
+      responseEn: en.demo_call,
+      responseHi: hi.demo_call,
     },
     {
       keywords: ['hospital', 'nearby', 'near me',
                  'अस्पताल', 'हॉस्पिटल', 'नजदीक', 'पास में'],
       action: 'hospital',
-      responseEn: 'Finding nearby hospitals.',
-      responseHi: 'नजदीकी अस्पताल खोज रहे हैं।',
+      responseEn: en.demo_hospital,
+      responseHi: hi.demo_hospital,
     },
     {
       keywords: ['home', 'main', 'go back', 'back',
